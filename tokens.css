@@ -1,0 +1,113 @@
+/* Hallmark: v2.0.0 | theme: s2-stipple-frame (custom, anchored on p5aholic.me) | genre: atmospheric | job: showcase | shape: hairline-frame-canvas | signature: live-webgl-monochrome-stipple-grain */
+/* critique: strict monochrome hairline frame over living WebGL stipple mist, featherlight Outfit display with vertical Light/Dark/Monospaced toggles, zero cards or synthetic badges */
+/* waive: 24b none; 34 opt-in Monospaced mode matches p5aholic.me S2 reference */
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('./fonts/outfit-200.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('./fonts/outfit-300.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/outfit-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./fonts/outfit-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('./fonts/ibm-plex-mono-300.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/ibm-plex-mono-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./fonts/ibm-plex-mono-500.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0b0b0b;
+  --surface: rgba(18, 18, 18, 0.72);
+  --surface-hover: rgba(26, 26, 26, 0.86);
+  --ink: #f2f1ec;
+  --ink-soft: #d4d2ca;
+  --ink-muted: #b0aea5;
+  --frame: rgba(242, 241, 236, 0.24);
+  --rule: rgba(242, 241, 236, 0.14);
+  --rule-strong: rgba(242, 241, 236, 0.44);
+  --focus: #f2f1ec;
+
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-body: var(--font-sans);
+
+  --frame-inset: 32px;
+  --inner-pad-x: 40px;
+  --inner-pad-y: 36px;
+  --nav-col: 232px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 320ms;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f1f0eb;
+  --surface: rgba(234, 232, 224, 0.72);
+  --surface-hover: rgba(224, 222, 214, 0.86);
+  --ink: #141413;
+  --ink-soft: #31302c;
+  --ink-muted: #4b4942;
+  --frame: rgba(20, 20, 19, 0.24);
+  --rule: rgba(20, 20, 19, 0.14);
+  --rule-strong: rgba(20, 20, 19, 0.44);
+  --focus: #141413;
+}
+
+:root[data-mono="true"] {
+  --font-body: var(--font-mono);
+}
+
+@media (max-width: 780px) {
+  :root {
+    --frame-inset: 16px;
+    --inner-pad-x: 20px;
+    --inner-pad-y: 20px;
+  }
+}

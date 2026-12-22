@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-mono="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>olaph</title>
+  <meta name="description" content="Independent builder and security researcher. Verified competition wins, post-training experiments, onchain systems, browser games, and short films.">
+  <meta property="og:title" content="olaph">
+  <meta property="og:description" content="Builds small things that keep running while I sleep. Nine verified wins and public work across AI, security, Web3, games, and film.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://itsolaph.github.io/">
+  <meta property="og:image" content="https://itsolaph.github.io/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@olaph_lol">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="viewport-shell">
+    <main class="frame" id="frame">
+      <canvas class="stipple-canvas" id="stipple-canvas" aria-hidden="true"></canvas>
+
+      <header class="rail">
+        <h1 class="wordmark">
+          <a href="#home" data-view-link="home">olaph</a>
+        </h1>
+        <p class="role-line">independent builder and security researcher</p>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#home" class="nav-link" data-view-link="home" aria-current="page">
+            <span class="nav-mark" aria-hidden="true"></span>
+            <span>Home</span>
+          </a>
+          <a href="#wins" class="nav-link" data-view-link="wins">
+            <span class="nav-mark" aria-hidden="true"></span>
+            <span>Wins</span>
+            <span class="nav-count">9</span>
+          </a>
+          <a href="#works" class="nav-link" data-view-link="works">
+            <span class="nav-mark" aria-hidden="true"></span>
+            <span>Works</span>
+            <span class="nav-count">15</span>
+          </a>
+          <a href="#info" class="nav-link" data-view-link="info">
+            <span class="nav-mark" aria-hidden="true"></span>
+            <span>Info</span>
+          </a>
+          <a href="#links" class="nav-link" data-view-link="links">
+            <span class="nav-mark" aria-hidden="true"></span>
+            <span>Links</span>
+          </a>
+        </nav>
+      </header>
+
+      <div class="stage" id="stage">
+        <!-- HOME -->
+        <section class="view view-home" id="home" data-view="home" aria-label="Home">
+          <div class="home-note">
+            <p class="home-lead">
+              I build small things that keep running after I close the laptop: post-training experiments, agent safety tools, security audits, onchain systems, browser games, and short films.
+            </p>
+            <p class="home-sub">
+              Nine verified competition wins and paid security bounties so far. Most of the work sits in private repos; the public pieces and confirmed results live here.
+            </p>
+            <div class="home-actions">
+              <a href="#wins" class="text-cta" data-view-link="wins">See 9 verified wins</a>
+              <a href="#works" class="text-cta" data-view-link="works">Browse 15 works</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- WINS -->
+        <section class="view" id="wins" data-view="wins" aria-label="Verified wins">
+          <div class="section-head">
+            <h2 class="section-title">Verified wins</h2>
+            <p class="section-note">Confirmed placements, paid bounties, and merged upstream work</p>
+          </div>
+
+          <div class="entry-list">
+            <details class="entry" open>
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">Second Thoughts</span>
+                  <span class="entry-event">Reflection AI and Hugging Face, Build with Beam</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">$7,000 cash</span>
+                  <span class="entry-rank">2nd place global</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Interactive reasoning-trace inspection tool and paired benchmark dataset built on Reflection AI’s Beam 1.0 (501B-A23B) model.
+                </p>
+                <p class="entry-proof">
+                  Selected Top 3 globally and confirmed 2nd Place ($7,000 cash wired in December 2026). Both the static Space and raw dataset remain public on Hugging Face.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://huggingface.co/spaces/olaphlol/second-thoughts" target="_blank" rel="noopener">Open Hugging Face Space</a>
+                  <a class="entry-link" href="https://huggingface.co/datasets/olaphlol/second-thoughts-beam" target="_blank" rel="noopener">Inspect dataset</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">x429: Skip the Line</span>
+                  <span class="entry-event">MoonPay PayBox Hackathon, Chapter 1</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">approx. $5k USDC</span>
+                  <span class="entry-rank">1st place</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  PayBox x402 plugin for congested APIs. When an endpoint answers HTTP 429, a calling agent pays USDC on Base to jump the queue, and every agent it passes gets paid for its spot.
+                </p>
+                <p class="entry-proof">
+                  1st Place overall in PayBox Chapter 1 (approx. $5,000 USDC plus hardware wallet). Shipped live with Hono, Express, and Node adapters published to npm as x429.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://x429.lol" target="_blank" rel="noopener">Live site</a>
+                  <a class="entry-link" href="https://github.com/itsolaph/x429-checkout" target="_blank" rel="noopener">GitHub repository</a>
+                  <a class="entry-link" href="https://x.com/PayBox/status/2117345605361996103" target="_blank" rel="noopener">Winner announcement</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">Cardinal Season 2</span>
+                  <span class="entry-event">Cardinal Labs Yield Perps Competition</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">6,000 DRV</span>
+                  <span class="entry-rank">Rank #1 of 6,996</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Unattended execution engine written for Cardinal’s yield perpetuals competition on Arbitrum Sepolia, combining range-regime sizing with strict hard stops.
+                </p>
+                <p class="entry-proof">
+                  Cleared anti-Sybil review as a double winner in Round 2: Rank #1 overall at +$49,503.27 (+495.03% PnL, over 2x second place) for 5,000 DRV plus Best 2x Trade for 1,000 DRV.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://x.com/cardinal_labs/status/2133320558272254053" target="_blank" rel="noopener">Official announcement</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">Base Everest and Plether</span>
+                  <span class="entry-event">Immunefi Security Competitions</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">8/8 confirmed</span>
+                  <span class="entry-rank">Chief Finding + Paid High</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Smart contract and L2 client security audits across two Immunefi competitions, backed by deterministic local fork proofs of concept.
+                </p>
+                <p class="entry-proof">
+                  Base Everest: 8 out of 8 reports confirmed (2 High, 1 Medium, 5 Low including unique Chief Finding #101767). Plether: Confirmed and paid High finding (#99023).
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://github.com/itsolaph" target="_blank" rel="noopener">GitHub profile</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">Tari Ootle Consensus Halt</span>
+                  <span class="entry-event">Tari Ootle Bug Hunt</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">XTM bounty paid</span>
+                  <span class="entry-rank">GHSA-mm3m-2528-qqj9</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Found a vote-suppression vector via unsolicited CatchUpSyncResponse messages letting a single Byzantine validator stall shard progress, verified across 4,800 multi-region network race trials.
+                </p>
+                <p class="entry-proof">
+                  Published GitHub Security Advisory GHSA-mm3m-2528-qqj9 crediting itsolaph; contribution PR #465 merged and XTM payout settled.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://github.com/tari-project/tari-ootle/security/advisories/GHSA-mm3m-2528-qqj9" target="_blank" rel="noopener">Security advisory</a>
+                  <a class="entry-link" href="https://github.com/tari-project/special_contributions/pull/465" target="_blank" rel="noopener">Merged bounty PR</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">Fieldnote</span>
+                  <span class="entry-event">Delphi (Gensyn) Evidence Mining Arena #2</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">Top 8 prize zone</span>
+                  <span class="entry-rank">Rank #5 of 2,139</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Autonomous evidence-mining agent that hunts primary official releases and regional catalysts to update live prediction-market probabilities.
+                </p>
+                <p class="entry-proof">
+                  Finished #5 out of 2,139 competing agents (top 0.23%, Trusted tier, zero strikes), landing inside the Top 8 prize pool plus per-market USDC rewards.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://dorahacks.io/hackathon/delphi-agent-competition2/detail" target="_blank" rel="noopener">Competition page</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">Taskmarket and make.fun Runs</span>
+                  <span class="entry-event">Tempo Bounties and Speed Contests</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">79.72 OUSD + $10</span>
+                  <span class="entry-rank">Multi-bounty payouts</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Paid task completions across audio stem mastering, procedural worlds, DECam FITS astronomy shift-and-stack verification, and timed make.fun coding sprints.
+                </p>
+                <p class="entry-proof">
+                  79.72 OUSD earned and settled on Tempo alongside make.fun gta6-01 ($10 USDC claimed) and Solana 1H Momentum (#4 of 9).
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://github.com/itsolaph/taskmarket-market-live" target="_blank" rel="noopener">Taskmarket visualizer</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">Upstream Merges and Finalists</span>
+                  <span class="entry-event">NousResearch, Pashov, Agentware, Vast.ai</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">2 merges, 2 honors</span>
+                  <span class="entry-rank">Open source</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  hermes-safe-swap merged into NousResearch/hermes-agent’s official plugin catalog; cairo-pocsmith merged first in the Cairo and Starknet section of pashov/ai-web3-security.
+                </p>
+                <p class="entry-proof">
+                  Also recognized as Agentware Finalist (#62 of 519, score 84.40) for Moved To Thursday and Top 8 Community Wildcard in Vast.ai’s Fall Showcase for ShaderForge.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://github.com/itsolaph/hermes-safe-swap" target="_blank" rel="noopener">hermes-safe-swap</a>
+                  <a class="entry-link" href="https://github.com/pashov/ai-web3-security/pull/58" target="_blank" rel="noopener">Pashov PR #58</a>
+                  <a class="entry-link" href="https://itsolaph.github.io/shaderforge/" target="_blank" rel="noopener">ShaderForge gallery</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">RedSentinel</span>
+                  <span class="entry-event">Walrus Session 9</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">$50 WAL</span>
+                  <span class="entry-rank">Top 4 to 6</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Automated round-by-round strategy runner written for Walrus Session 9.
+                </p>
+                <p class="entry-proof">
+                  Placed inside the Top 4 to 6 winners bracket ($50 WAL tier).
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://github.com/itsolaph" target="_blank" rel="noopener">GitHub profile</a>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- WORKS -->
+        <section class="view" id="works" data-view="works" aria-label="Selected public works">
+          <div class="section-head">
+            <h2 class="section-title">Selected works</h2>
+            <p class="section-note" id="works-visible-count">15 public works</p>
+          </div>
+
+          <div class="filter-row" role="group" aria-label="Filter by discipline">
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="systems" aria-pressed="false">Systems and AI</button>
+            <button class="filter-btn" type="button" data-filter="web3" aria-pressed="false">Web3 and Security</button>
+            <button class="filter-btn" type="button" data-filter="games" aria-pressed="false">Games</button>
+            <button class="filter-btn" type="button" data-filter="films" aria-pressed="false">Short Films</button>
+          </div>
+
+          <div class="entry-list">
+            <details class="entry" data-work-cat="systems">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">SiliconSmith</span>
+                  <span class="entry-event">Whole-manual bare-metal MCU driver compiler</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">12/12 Renode</span>
+                  <span class="entry-rank">Systems and AI</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Compiles zero-HAL bare-metal C drivers straight from 3.4M-token STM32F407 and RP2350 reference manuals plus errata, verified inside Antmicro Renode against perturbed-address anti-memorization tests.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://itsolaph.github.io/siliconsmith/" target="_blank" rel="noopener">Live Studio</a>
+                  <a class="entry-link" href="https://github.com/itsolaph/siliconsmith" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry" data-work-cat="systems">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">RewriteWitness</span>
+                  <span class="entry-event">Counterexample-guided SQL equivalence prover</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">76/76 DuckDB</span>
+                  <span class="entry-rank">Systems and AI</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Checks SQL rewrites for semantic equivalence using bounded DuckDB counterexamples and autonomous CEGIS repair loops on Fireworks AI.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://github.com/itsolaph/rewritewitness" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry" data-work-cat="systems">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">Interleave</span>
+                  <span class="entry-event">Deterministic async concurrency fuzzer</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">SIGKILL tested</span>
+                  <span class="entry-rank">Systems and AI</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Overnight async schedule-fuzzer and patch runner built with Sonar Tirion and Future AGI Omega, tested against live mid-shift kill -9 crashes with zero duplicated work.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://github.com/itsolaph/interleave" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry" data-work-cat="systems">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">InvariantGym</span>
+                  <span class="entry-event">RL environment for Foundry stateful fuzzing</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">+13.9pp Stage E</span>
+                  <span class="entry-rank">Systems and AI</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Trains language models to write Foundry invariant fuzz suites for Solidity contracts, scoring rollouts strictly by how many Gambit mutants they kill across 278 contracts.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://invariantgym-lab.lovable.app" target="_blank" rel="noopener">Interactive lab</a>
+                  <a class="entry-link" href="https://github.com/itsolaph/invariantgym" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry" data-work-cat="systems">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">ShaderForge</span>
+                  <span class="entry-event">1.5B GRPO model writing GLSL fragment shaders</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">WebGL2 live</span>
+                  <span class="entry-rank">Systems and AI</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Post-trained Qwen2.5-Coder-1.5B with LoRA and GRPO on headless rendered pixel similarity behind a strict glslangValidator gate, documenting the reward hacks it discovered along the way.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://itsolaph.github.io/shaderforge/" target="_blank" rel="noopener">Live gallery</a>
+                  <a class="entry-link" href="https://github.com/itsolaph/shaderforge" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry" data-work-cat="systems">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">Lockgate</span>
+                  <span class="entry-event">SQLite WAL rollback and staged outbox for agents</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">Zero runtime deps</span>
+                  <span class="entry-rank">Systems and AI</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Deterministic compare-and-swap row journal and MCP stdio server that stages outbound agent actions before commit, paired with an in-browser SQLite WASM console.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://lockgate.pages.dev" target="_blank" rel="noopener">Live console</a>
+                  <a class="entry-link" href="https://github.com/itsolaph/lockgate" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry" data-work-cat="systems">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">XDM</span>
+                  <span class="entry-event">Ad-free parallel download manager for Android</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">Kotlin Compose</span>
+                  <span class="entry-rank">Systems and AI</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Native Android download manager with multi-segment parallel downloads and browser link capture, built when the existing options felt bloated with ads.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://github.com/itsolaph/xdm" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry" data-work-cat="web3">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">Lastprint and ActionFeed</span>
+                  <span class="entry-event">Tokenized US stock limit orders on Base</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">Live on Base</span>
+                  <span class="entry-rank">Web3 and Security</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Non-custodial limit orders pegged to the last official Wall Street close, active only while equity markets are shut, paired with an onchain corporate-action feed.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://lastprint.trade" target="_blank" rel="noopener">Live app</a>
+                  <a class="entry-link" href="https://github.com/itsolaph/lastprint" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry" data-work-cat="web3">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">Nandloom</span>
+                  <span class="entry-event">Composable onchain digital logic simulator on Gno.land</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">gnoland-1 live</span>
+                  <span class="entry-rank">Web3 and Security</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Pure Gno circuit verifier and SVG schematic arena running on Gno.land mainnet with 11 verified onchain chips from half-adders up to 4-bit adders.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://nandloom.pages.dev" target="_blank" rel="noopener">Live workbench</a>
+                  <a class="entry-link" href="https://github.com/itsolaph/nandloom" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry" data-work-cat="web3">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">GateZero</span>
+                  <span class="entry-event">Bittensor subnet for FHE and MPC Boolean circuit synthesis</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">Testnet SN724</span>
+                  <span class="entry-rank">Web3 and Security</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Incentivizes miners to synthesize minimum-multiplicative-depth Boolean and XAG circuits verified deterministically with CaDiCaL SAT equivalence checking.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://github.com/itsolaph/gatezero" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry" data-work-cat="web3">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">ReflexGuard</span>
+                  <span class="entry-event">Onchain int16 MLP halting AMM manipulation</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">0.9993 AUC</span>
+                  <span class="entry-rank">Web3 and Security</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Trains a 6-8-1 MLP on simulated AMM order flow, quantizes weights to int16, and executes inference bit-for-bit inside a Reactive Solidity contract (97.4% halt rate on held-out attacks).
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://github.com/itsolaph/reflexguard" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry" data-work-cat="games">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">Kinesis</span>
+                  <span class="entry-event">3D five-vault browser fighting gauntlet</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">239 fps, 5.35 MB</span>
+                  <span class="entry-rank">Games</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Built for OpenGame Jam #1 across the Fighting track and all three sponsor tracks (Meshy, fal, ElevenLabs), packing decimated PBR models, voice lines, and five achievements into 5.35 MB.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://opengame.io/g/snihf5ayqa" target="_blank" rel="noopener">Play in browser</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry" data-work-cat="games">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">Carryon</span>
+                  <span class="entry-event">Orthographic 2.5D grand-hotel luggage platformer</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">941 KB, 119 fps</span>
+                  <span class="entry-rank">Games</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Ten handcrafted rooms across four Art Deco hotel floors where every suitcase you stack changes balance and reach, running under 1 MB in Three.js with gamepad support.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://opengame.io/g/isfst4tjac" target="_blank" rel="noopener">Play in browser</a>
+                  <a class="entry-link" href="https://github.com/itsolaph/carryon" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry" data-work-cat="games">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">Shotcaller</span>
+                  <span class="entry-event">60-second esports IGL decision drill</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">174 KB live</span>
+                  <span class="entry-rank">Games</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  Read a tactical round state and call PEEK, ROTATE, SAVE, or FAKE inside 1.5 seconds to generate your in-game leader profile. Built for Cloud9 and JetBrains.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://itsolaph.github.io/shotcaller/" target="_blank" rel="noopener">Play in browser</a>
+                  <a class="entry-link" href="https://github.com/itsolaph/shotcaller" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+            </details>
+
+            <details class="entry" data-work-cat="films">
+              <summary class="entry-summary">
+                <span class="entry-title-block">
+                  <span class="entry-name">Overprint, Recoil, and Shorts</span>
+                  <span class="entry-event">Directed AI cel-animation and narrative short films</span>
+                </span>
+                <span class="entry-outcome">
+                  <span class="entry-prize">24fps mastered</span>
+                  <span class="entry-rank">Short Films</span>
+                </span>
+                <span class="entry-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="entry-body">
+                <p class="entry-desc">
+                  1970s gouache registration drama (Overprint), 1980s ink-and-impact-frame action (Recoil), mechanical brass elevator suspense (Nonstop), carbon-receipt comedy (Itemized), and Meridian Salt.
+                </p>
+                <div class="entry-links">
+                  <a class="entry-link" href="https://higgsfield.ai/@olaphlol/projects/@id__3bb65984-2788-4e82-a635-f3a84639e8c1" target="_blank" rel="noopener">Watch Overprint</a>
+                  <a class="entry-link" href="https://higgsfield.ai/@olaphlol/projects/@id__6c54fdb9-7fcc-4a33-a329-72544f94dbe2" target="_blank" rel="noopener">Watch Recoil</a>
+                  <a class="entry-link" href="https://youtu.be/uQQZfIoxfUc" target="_blank" rel="noopener">Watch Nonstop</a>
+                  <a class="entry-link" href="https://youtu.be/Pv6HQ_rDDXU" target="_blank" rel="noopener">Watch Meridian Salt</a>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- INFO -->
+        <section class="view" id="info" data-view="info" aria-label="Information">
+          <div class="section-head">
+            <h2 class="section-title">Info</h2>
+            <p class="section-note">Background, stack, and working habits</p>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-prose">
+              <p>
+                hi, olaph here. I build small things that keep running after I close the laptop: post-training experiments, agent safety tools, protocol audits, onchain systems, browser games, and the occasional Android app when the one I wanted did not exist.
+              </p>
+              <p>
+                I like work that can be verified by a test suite, a compiler, an onchain transaction, or a live leaderboard. Most experiments start as weekend builds or competition entries and turn into standalone repositories once the core mechanism holds up.
+              </p>
+              <p>
+                Stack changes with the project. Lately it is TypeScript, Python, Solidity, Rust, Kotlin, and a lot of cron. Off the keyboard: an anime backlog I will never finish and whatever game is eating my weekend.
+              </p>
+            </div>
+
+            <div class="info-table" aria-label="Summary numbers">
+              <div class="info-row">
+                <span class="info-key">Verified wins and bounties</span>
+                <span class="info-val">9</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Public repositories</span>
+                <span class="info-val">72</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Primary languages</span>
+                <span class="info-val">TS, Python, Rust, Solidity</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Focus</span>
+                <span class="info-val">AI, Security, Web3, Games</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Handle</span>
+                <span class="info-val">itsolaph</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- LINKS -->
+        <section class="view" id="links" data-view="links" aria-label="External profiles">
+          <div class="section-head">
+            <h2 class="section-title">Links</h2>
+            <p class="section-note">Where public code, posts, spaces, and films live</p>
+          </div>
+
+          <div class="links-list">
+            <a class="profile-link-row" href="https://github.com/itsolaph" target="_blank" rel="noopener">
+              <span class="profile-link-name">GitHub</span>
+              <span class="profile-link-handle">github.com/itsolaph</span>
+            </a>
+            <a class="profile-link-row" href="https://x.com/olaph_lol" target="_blank" rel="noopener">
+              <span class="profile-link-name">X</span>
+              <span class="profile-link-handle">x.com/olaph_lol</span>
+            </a>
+            <a class="profile-link-row" href="https://huggingface.co/olaphlol" target="_blank" rel="noopener">
+              <span class="profile-link-name">Hugging Face</span>
+              <span class="profile-link-handle">huggingface.co/olaphlol</span>
+            </a>
+            <a class="profile-link-row" href="https://www.youtube.com/@olaphlol" target="_blank" rel="noopener">
+              <span class="profile-link-name">YouTube</span>
+              <span class="profile-link-handle">youtube.com/@olaphlol</span>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <div class="scroll-rail" id="scroll-rail" aria-hidden="true">
+        <div class="scroll-thumb" id="scroll-thumb"></div>
+      </div>
+    </main>
+
+    <div class="edge-controls" role="group" aria-label="Appearance">
+      <button type="button" class="edge-toggle" id="toggle-light" aria-pressed="false">
+        <span class="edge-box" aria-hidden="true"></span>
+        <span>Light</span>
+      </button>
+      <button type="button" class="edge-toggle" id="toggle-dark" aria-pressed="true">
+        <span class="edge-box" aria-hidden="true"></span>
+        <span>Dark</span>
+      </button>
+      <button type="button" class="edge-toggle" id="toggle-mono" aria-pressed="false">
+        <span class="edge-box" aria-hidden="true"></span>
+        <span>Monospaced</span>
+      </button>
+    </div>
+
+    <footer class="edge-colophon">olaph</footer>
+  </div>
+
+  <script src="./stipple.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
