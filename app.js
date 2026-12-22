@@ -1,107 +1,56 @@
-// Navigation, category filtering, and Light / Dark / Monospaced toggles for olaph
+// Theme switcher, interactive trace jump-to-win, discipline filter, and active nav tracking
 
 (() => {
-  document.body.classList.add("js-ready");
-
-  const VIEWS = ["home", "wins", "works", "info", "links"];
-  const SCENE_SHIFTS = { home: 0, wins: 1.4, works: 2.7, info: 3.9, links: 5.1 };
-
   const rootEl = document.documentElement;
-  const stageEl = document.getElementById("stage");
-  const scrollRailEl = document.getElementById("scroll-rail");
-  const scrollThumbEl = document.getElementById("scroll-thumb");
-  const navLinks = Array.from(document.querySelectorAll("[data-view-link]"));
-  const viewSections = Array.from(document.querySelectorAll("[data-view]"));
-  const btnLight = document.getElementById("toggle-light");
-  const btnDark = document.getElementById("toggle-dark");
-  const btnMono = document.getElementById("toggle-mono");
+  const themeBtn = document.getElementById("theme-switch");
+  const themeLabel = document.getElementById("theme-label");
 
-  // Theme & font toggles
-  function applyTheme(theme, instant) {
-    const isLight = theme === "light";
-    rootEl.setAttribute("data-theme", isLight ? "light" : "dark");
-    btnLight.setAttribute("aria-pressed", String(isLight));
-    btnDark.setAttribute("aria-pressed", String(!isLight));
-    try { localStorage.setItem("olaph-theme", isLight ? "light" : "dark"); } catch {}
-    if (window.OLAPH_STIPPLE) window.OLAPH_STIPPLE.setLight(isLight, instant);
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    rootEl.setAttribute("data-theme", isDark ? "dark" : "light");
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-pressed", String(isDark));
+      themeBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    }
+    if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
+    try { localStorage.setItem("olaph-theme-v3", isDark ? "dark" : "light"); } catch {}
+    if (window.OLAPH_TRACE) window.OLAPH_TRACE.setTheme(isDark);
   }
 
-  function applyMono(isMono) {
-    rootEl.setAttribute("data-mono", isMono ? "true" : "false");
-    btnMono.setAttribute("aria-pressed", String(isMono));
-    try { localStorage.setItem("olaph-mono", isMono ? "true" : "false"); } catch {}
-  }
-
-  let savedTheme = "dark";
-  let savedMono = false;
+  let initialTheme = "light";
   try {
-    savedTheme = localStorage.getItem("olaph-theme") || "dark";
-    savedMono = localStorage.getItem("olaph-mono") === "true";
+    const stored = localStorage.getItem("olaph-theme-v3");
+    if (stored === "dark" || stored === "light") initialTheme = stored;
+    else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      initialTheme = "dark";
+    }
   } catch {}
 
   const urlParams = new URLSearchParams(location.search);
-  if (urlParams.get("theme") === "light") savedTheme = "light";
-  if (urlParams.get("theme") === "dark") savedTheme = "dark";
-  if (urlParams.get("mono") === "1") savedMono = true;
-  if (urlParams.get("mono") === "0") savedMono = false;
+  if (urlParams.get("theme") === "dark") initialTheme = "dark";
+  if (urlParams.get("theme") === "light") initialTheme = "light";
 
-  applyTheme(savedTheme, true);
-  applyMono(savedMono);
+  applyTheme(initialTheme);
 
-  btnLight.addEventListener("click", () => applyTheme("light", false));
-  btnDark.addEventListener("click", () => applyTheme("dark", false));
-  btnMono.addEventListener("click", () => applyMono(rootEl.getAttribute("data-mono") !== "true"));
-
-  // View router (#home, #wins, #works, #info, #links)
-  function resolveView(raw) {
-    const clean = (raw || "").replace(/^#/, "").toLowerCase();
-    return VIEWS.includes(clean) ? clean : "home";
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
   }
 
-  function showView(viewId, pushHash) {
-    const target = resolveView(viewId);
-    viewSections.forEach((sec) => {
-      const match = sec.dataset.view === target;
-      sec.hidden = !match;
-      if (match) {
-        sec.classList.add("entering");
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => sec.classList.remove("entering"));
-        });
-      }
+  // Clicking any hero trace row jumps cleanly to that win and opens its proof details
+  const traceRows = Array.from(document.querySelectorAll("[data-win-target]"));
+  traceRows.forEach((row) => {
+    row.addEventListener("click", (e) => {
+      const targetId = row.dataset.winTarget;
+      const detailsEl = document.getElementById(targetId);
+      if (!detailsEl) return;
+      e.preventDefault();
+      detailsEl.open = true;
+      detailsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (history.replaceState) history.replaceState(null, "", `#${targetId}`);
     });
-
-    navLinks.forEach((link) => {
-      const match = link.dataset.viewLink === target;
-      if (match) link.setAttribute("aria-current", "page");
-      else link.removeAttribute("aria-current");
-    });
-
-    if (stageEl) stageEl.scrollTop = 0;
-    requestAnimationFrame(updateScrollHairline);
-    if (window.OLAPH_STIPPLE) {
-      window.OLAPH_STIPPLE.setSceneShift(SCENE_SHIFTS[target] || 0, target !== "home", !pushHash);
-    }
-
-    if (pushHash) {
-      const nextHash = target === "home" ? "" : `#${target}`;
-      if (history.replaceState) {
-        history.replaceState(null, "", nextHash || location.pathname + location.search);
-      } else {
-        location.hash = nextHash;
-      }
-    }
-  }
-
-  document.addEventListener("click", (e) => {
-    const trigger = e.target.closest("[data-view-link]");
-    if (!trigger) return;
-    e.preventDefault();
-    showView(trigger.dataset.viewLink, true);
-  });
-
-  window.addEventListener("hashchange", () => {
-    showView(location.hash, false);
   });
 
   // Works discipline filter
@@ -119,35 +68,31 @@
         row.hidden = !show;
         if (show) visible += 1;
       });
-      if (worksCountEl) worksCountEl.textContent = `${visible} public works`;
-      requestAnimationFrame(updateScrollHairline);
+      if (worksCountEl) {
+        worksCountEl.textContent = visible === 1 ? "1 public work" : `${visible} public works`;
+      }
     });
   });
 
-  // Minimal 1px scroll hairline synced with the inner stage scroll
-  function updateScrollHairline() {
-    if (!stageEl || !scrollRailEl || !scrollThumbEl) return;
-    const maxScroll = stageEl.scrollHeight - stageEl.clientHeight;
-    if (maxScroll <= 8 || window.innerWidth <= 860) {
-      scrollRailEl.classList.remove("is-visible");
-      return;
-    }
-    const railH = scrollRailEl.clientHeight || 1;
-    const ratio = stageEl.clientHeight / stageEl.scrollHeight;
-    const thumbH = Math.max(28, Math.round(railH * ratio));
-    const travel = Math.max(0, railH - thumbH);
-    const offset = Math.round((stageEl.scrollTop / maxScroll) * travel);
-    scrollThumbEl.style.height = `${thumbH}px`;
-    scrollThumbEl.style.transform = `translateY(${offset}px)`;
-    scrollRailEl.classList.add("is-visible");
-  }
+  // Active nav anchor tracking
+  const navItems = Array.from(document.querySelectorAll(".header-nav .nav-item"));
+  const sections = ["wins", "works", "about", "links"]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
 
-  if (stageEl) {
-    stageEl.addEventListener("scroll", updateScrollHairline, { passive: true });
-    stageEl.addEventListener("toggle", () => requestAnimationFrame(updateScrollHairline), true);
+  if ("IntersectionObserver" in window && sections.length) {
+    const io = new IntersectionObserver(
+      (obsEntries) => {
+        obsEntries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id;
+          navItems.forEach((link) => {
+            link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
+          });
+        });
+      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+    );
+    sections.forEach((sec) => io.observe(sec));
   }
-  window.addEventListener("resize", () => requestAnimationFrame(updateScrollHairline), { passive: true });
-
-  showView(location.hash || urlParams.get("view") || "home", false);
-  requestAnimationFrame(updateScrollHairline);
 })();

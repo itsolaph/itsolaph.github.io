@@ -14,18 +14,17 @@ Then open `http://localhost:8000/`.
 
 ## Structure
 
-- `index.html` — static semantic markup for Home, Wins, Works, Info, and Links (readable without JavaScript).
-- `tokens.css` / `style.css` — monochrome hairline-frame layout with Dark, Light, and Monospaced modes.
-- `stipple.js` — lightweight WebGL monochrome stipple-grain background shader with 2D canvas and `prefers-reduced-motion` fallbacks.
-- `app.js` — hash routing (`#wins`, `#works`, `#info`, `#links`), discipline filtering, and appearance toggles.
+- `index.html` — static semantic editorial markup for Hero, Verified Wins, Selected Works, About, and Links (readable without JavaScript).
+- `tokens.css` / `style.css` — warm paper Light and obsidian Dark monochrome editorial system with sticky left marginalia.
+- `field.js` — interactive 9-track monochrome verification-signal trace encoding each verified win, with `prefers-reduced-motion` static fallback.
+- `app.js` — Light/Dark theme persistence, discipline filtering, and active section tracking.
 - `fonts/` — self-hosted Latin WOFF2 font files.
 
 ## Credits
 
-| Asset / Reference | Use | License |
+| Asset | Use | License |
 |---|---|---|
-| [Outfit](https://github.com/Outfitio/Outfit-Fonts) by Rodrigo Fuenzalida | Self-hosted sans-serif display and body typography (`200`, `300`, `400`, `500`) | SIL Open Font License 1.1 |
-| [IBM Plex Mono](https://github.com/IBM/plex) by IBM | Self-hosted monospace toggle mode (`300`, `400`, `500`) | SIL Open Font License 1.1 |
+| [Hanken Grotesk](https://github.com/hanken-co/hanken-grotesk) by Hanken Design Co. | Self-hosted display and body typography (`400`, `500`, `600`) | SIL Open Font License 1.1 |
 
 ## License
 
