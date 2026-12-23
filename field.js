@@ -1,5 +1,5 @@
-// Original 9-track monochrome verification-signal trace for olaph
-// Encodes each of the 9 verified wins as a distinct architectural timing/signal pattern
+// Original 10-track monochrome verification-signal trace for olaph
+// Encodes each of the 10 verified wins as a distinct architectural timing/signal pattern
 // across the middle lane of .trace-board, with a quiet sweeping verification cursor.
 
 (() => {
@@ -145,23 +145,35 @@
         ctx.fillRect(x + w * s - 1.5, midY - h * 0.38 - 1.5, 3, 3);
       }
     } else if (idx === 6) {
+      // safe-swap (7th / ~1,000): destructive spike intercepted and mirrored cleanly into a reversible safe twin
+      ctx.beginPath();
+      ctx.moveTo(x + w * 0.14, midY);
+      ctx.lineTo(x + w * 0.34, midY - h * 0.36);
+      ctx.lineTo(x + w * 0.44, midY);
+      ctx.moveTo(x + w * 0.52, midY);
+      ctx.lineTo(x + w * 0.64, midY + h * 0.28);
+      ctx.lineTo(x + w * 0.86, midY + h * 0.28);
+      ctx.stroke();
+      ctx.fillRect(x + w * 0.47, midY - h * 0.3, 2, h * 0.6);
+      ctx.fillRect(x + w * 0.85, midY + h * 0.28 - 2, 4, 4);
+    } else if (idx === 7) {
       // Taskmarket & make.fun: discrete settled blocks across timeline
       const bars = [[0.08, 0.14], [0.3, 0.18], [0.58, 0.12], [0.78, 0.14]];
       for (const [start, len] of bars) {
         ctx.fillRect(x + w * start, midY - 3, Math.max(4, w * len), 6);
       }
-    } else if (idx === 7) {
-      // Upstream Merges (2 PRs): two branch lines converging cleanly onto main
+    } else if (idx === 8) {
+      // Open-Source Merge & Finalists: clean branch fork joining main + two honor ticks
       ctx.beginPath();
       ctx.moveTo(x + w * 0.12, midY - h * 0.3);
-      ctx.lineTo(x + w * 0.34, midY - h * 0.3);
-      ctx.lineTo(x + w * 0.44, midY);
-      ctx.moveTo(x + w * 0.48, midY + h * 0.3);
-      ctx.lineTo(x + w * 0.7, midY + h * 0.3);
-      ctx.lineTo(x + w * 0.8, midY);
+      ctx.lineTo(x + w * 0.36, midY - h * 0.3);
+      ctx.lineTo(x + w * 0.46, midY);
+      ctx.moveTo(x + w * 0.66, midY - h * 0.26);
+      ctx.lineTo(x + w * 0.66, midY + h * 0.26);
+      ctx.moveTo(x + w * 0.84, midY - h * 0.26);
+      ctx.lineTo(x + w * 0.84, midY + h * 0.26);
       ctx.stroke();
-      ctx.fillRect(x + w * 0.44 - 2, midY - 2, 4, 4);
-      ctx.fillRect(x + w * 0.8 - 2, midY - 2, 4, 4);
+      ctx.fillRect(x + w * 0.46 - 2, midY - 2, 4, 4);
     } else {
       // RedSentinel (Walrus S9): round-by-round periodic metronome ticks
       ctx.beginPath();
